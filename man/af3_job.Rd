@@ -14,7 +14,8 @@ af3_job(
   complement_type = c("reverse_complement", "complement"),
   modifications = NULL,
   description = NULL,
-  version = 4L
+  version = 4L,
+  include_descriptions = NULL
 )
 }
 \arguments{
@@ -38,6 +39,10 @@ and \code{copies}.}
 \item{description}{Optional main DNA description.}
 
 \item{version}{AlphaFold 3 input JSON version.}
+
+\item{include_descriptions}{Whether to include \code{description} fields in
+entities. If \code{NULL}, descriptions are included for JSON version 4 or later
+and omitted for older schema versions.}
 }
 \value{
 A list ready to serialize as AlphaFold 3 JSON.

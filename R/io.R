@@ -71,6 +71,10 @@ write_af3_json <- function(job, path, pretty = TRUE) {
 #' @param add_complement Whether to add a complementary DNA entity.
 #' @param modifications Optional data.frame of modifications applied to each
 #'   generated main DNA entity.
+#' @param version AlphaFold 3 input JSON version.
+#' @param include_descriptions Whether to include `description` fields in
+#'   entities. If `NULL`, descriptions are included for JSON version 4 or later
+#'   and omitted for older schema versions.
 #' @param skip_invalid Whether to skip rows with invalid DNA sequence
 #'   characters.
 #'
@@ -99,7 +103,7 @@ write_af3_jsons_from_table <- function(table, out_dir, sequence_col,
         reverse_complement_negative = FALSE, filter = NULL, limit = NULL,
         dna_copies = 1L, ions = NULL, seeds = 1L,
         add_complement = FALSE, modifications = NULL,
-        skip_invalid = TRUE) {
+        version = 4L, include_descriptions = NULL, skip_invalid = TRUE) {
     options <- list(
         sequence_col = sequence_col,
         description_cols = description_cols,
@@ -113,6 +117,8 @@ write_af3_jsons_from_table <- function(table, out_dir, sequence_col,
         seeds = seeds,
         add_complement = add_complement,
         modifications = modifications,
+        version = version,
+        include_descriptions = include_descriptions,
         skip_invalid = skip_invalid
     )
     table <- prepare_candidate_table(table, options)
@@ -180,7 +186,9 @@ write_af3_table_row <- function(row, row_index, out_dir, options) {
         ions = options$ions,
         add_complement = options$add_complement,
         modifications = options$modifications,
-        description = description
+        description = description,
+        version = options$version,
+        include_descriptions = options$include_descriptions
     )
     path <- file.path(out_dir, paste0(sanitize_filename(job_name), ".json"))
     write_af3_json(job, path)

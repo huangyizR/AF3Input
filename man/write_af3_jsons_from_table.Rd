@@ -19,6 +19,8 @@ write_af3_jsons_from_table(
   seeds = 1L,
   add_complement = FALSE,
   modifications = NULL,
+  version = 4L,
+  include_descriptions = NULL,
   skip_invalid = TRUE
 )
 }
@@ -54,6 +56,12 @@ vector.}
 
 \item{modifications}{Optional data.frame of modifications applied to each
 generated main DNA entity.}
+
+\item{version}{AlphaFold 3 input JSON version.}
+
+\item{include_descriptions}{Whether to include \code{description} fields in
+entities. If \code{NULL}, descriptions are included for JSON version 4 or later
+and omitted for older schema versions.}
 
 \item{skip_invalid}{Whether to skip rows with invalid DNA sequence
 characters.}
